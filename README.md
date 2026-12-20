@@ -12,7 +12,9 @@ poeautostash [options]
 - **F7** starts taking screenshots of the game, one every interval. **F7** again stops. The hotkey works while the
   game has the keyboard; a short rising beep says it started, a falling one that it stopped, a low one that
   something is wrong (the game isn't running).
-- **Ctrl+C** in the program's window quits.
+- The program has an **icon in the taskbar's notification area** (the system tray). Its tooltip says whether
+  screenshots are being taken; a click on it opens a menu to start or stop, open the screenshots' folder, and exit.
+- **Ctrl+C** in the program's window quits too.
 
 | Option | |
 |---|---|
@@ -40,11 +42,17 @@ Anything brighter than SDR white (real HDR content, or what Windows' Auto HDR ma
 saved as white. The program says so when a run's first frame has a noticeable share of such pixels; turning Auto
 HDR off for the game (Settings → System → Display → Graphics) gives the game's own colours back.
 
+## Icon
+
+`assets/icon.svg` is the program's icon, and `assets/icon.ico` the same drawn at 16 to 256 pixels. The build puts
+the `.ico` into the executable (`build.rs`), where Explorer and the tray icon take it from. After changing the SVG,
+the `.ico` has to be made again from it.
+
 ## Build
 
 ```
 cargo build --release
 ```
 
-Windows 10 version 1903 or later, and the MSVC toolchain with the x64 C++ libraries (Visual Studio's "Desktop
-development with C++").
+Windows 10 version 1903 or later, and the MSVC toolchain with the x64 C++ libraries and the Windows SDK (Visual
+Studio's "Desktop development with C++"); the SDK's resource compiler puts the icon into the executable.
